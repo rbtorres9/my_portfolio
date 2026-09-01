@@ -1,0 +1,30 @@
+# ----------------------------------------------------------------------
+# Common Ignore Examples
+# ----------------------------------------------------------------------
+
+# Secrets & Environment variables (CRITICAL)
+.env
+.env.local
+*.pem
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build & Compiled output
+dist/
+build/
+*.exe
+*.dll
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.swp
+
+# mytestfiles
+test.html
