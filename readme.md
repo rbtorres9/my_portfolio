@@ -21,7 +21,7 @@ Course: BS Computer Science
 - Contains student email addresses
 
 ## Plans:
-- ~~sidebar panels to contain links to other sections such as "Interests", "Experience", "Contact"~~ done
+- sidebar panels to contain links to other sections such as "Interests", "Experience", "Contact"
 - implement CSS styling
 
 
