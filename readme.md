@@ -1,10 +1,13 @@
 # Web Development Project: Personal Portfolio
 
 CSCE A495 Web Development
+
 Fall 2026
+
 Instructor: Jordan Jenckes
 
 Student Name: Ranjho Torres
+
 Course: BS Computer Science
 
 ### index.html
