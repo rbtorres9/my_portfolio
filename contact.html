@@ -12,22 +12,86 @@
         <h1>RANJHO TORRES</h1>
 
         <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="interests.html">Interests</a>
-        <a href="personal.html">Personal</a>
-        <a href="contact.html" aria-current="page">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="interests.html">Interests</a>
+            <a href="personal.html">Personal</a>
+            <a href="contact.html" aria-current="page">Contact</a>
         </nav>
     </header>
 
     <main>
         <h1>Contact Me</h1>
 
-        <section>
-            
+        <section class="comment-form-container">
+            <form id="myForm" action="" method="get">
+                <fieldset>
+                    <legend>Leave a Message</legend>
+
+                    <div>
+                        <label for="visitor-name">Name: </label>
+                        <br>
+                        <input 
+                            id="visitorName"
+                            name="visitor_name"
+                            type="text"
+                            autocomplete="name"
+                            placeholder="Enter your name here..."
+                            required
+                        />
+                    </div>
+                    
+                    <div>
+                        <label for="visitor-message">Message: </label>
+                        <br>
+                        <textarea
+                            id="visitorMsg"
+                            name="visitor_message"
+                            rows="10"
+                            cols="50"
+                            placeholder="Type your message here..."
+                            style="resize: none;"
+                            required
+                            ></textarea>
+                    </div>
+
+                    <div>
+                        <button type="submit" value="Submit">Submit</button>
+                        <p id="responseMessage"></p>
+                    </div>
+
+                </fieldset>
+
+            </form>
+
         </section>
+
+        <section class="my-emails">
+            <h3>My Emails</h3>
+            <ul id="myEmails">
+                <li>rbtorres@alaska.edu</li>
+                <li>torresranjho@gmail.com</li>
+            </ul>
+        </section>
+
 
     </main>
     
+    <footer>
+        <p>&copy; 2026 My Website. All rights reserved.</p>
+    </footer>
+
+    <script>
+    const form = document.getElementById('myForm');
+    const message = document.getElementById('responseMessage');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        message.textContent = "Submitted!";
+    });
+    </script>    
+
 </body>
 
 </html>
+
+
