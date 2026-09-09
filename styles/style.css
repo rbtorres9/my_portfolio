@@ -1,0 +1,103 @@
+*,
+*::before,
+*::after {
+  /* Include padding and borders in declared width and height; margin remains outside. */
+  box-sizing: border-box;
+}
+
+/* body: the page body; supplies shared text defaults to descendants through inheritance. */
+body {
+  /* Remove the default outer body margin. */
+  margin: 0;
+  /* Set the default text color to dark charcoal; # introduces a hexadecimal color. */
+  color: #000000;
+  /* Use a white background. */
+  background: white;
+  /* Use the operating system interface font, with a generic sans-serif fallback. */
+  font-family: system-ui, sans-serif;
+  /* Set each line box to 1.6 times the element font size; the unitless multiplier can inherit. */
+  line-height: 1.2;
+  
+
+}
+
+/* .site-header: the page header class. */
+.site-header {
+  padding-top: 1rem;
+  /* Use a pale blue-gray background. */
+  background: #b3d0ff;
+
+  /* Centers inline children like h1, p, or text links */
+  text-align: center;
+  
+  text-transform: uppercase;
+
+}
+
+.site-nav {
+  /* Use 1rem top/bottom padding. For each side, max() chooses at least 1rem or half the width beyond 65rem; calc() performs the arithmetic. */
+  padding: 0.5rem max(1rem, calc((100% - 65rem) / 2));
+  /* Use a dark blue background. */
+  background: #204a99;
+  
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid black;
+
+  text-transform: none;
+}
+
+.site-nav a {
+	padding: 0.5rem;
+	text-decoration: none;
+	color: white;
+}
+
+/* These three selectors share one rule: hovered navigation links, links needing a visible focus indicator, and links marked as the current page. ARIA means Accessible Rich Internet Applications; aria-current="page" communicates which page is active. */
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"] {
+  /* Use a medium blue background. */
+  background: #1d5d8f;
+}
+
+/* The attribute selector targets the navigation link whose aria-current value is page. */
+.site-nav a[aria-current="page"] {
+  /* Use a bold font weight. */
+  font-weight: 700;
+
+  /* Move the underline 0.25rem away from the text baseline. */
+  text-underline-offset: 0.25rem;
+}
+
+/* .container: any element with the reusable container class. */
+.container {
+  /* Choose the smaller width: parent width minus 2rem, or 65rem. Leaves room at narrow edges and limits long lines. */
+  width: min(100% - 2rem, 65rem);
+  /* Share unused inline space equally to center this block; left and right in this English horizontal layout. */
+  margin-inline: auto;
+}
+
+.sub-header {
+	text-align: center;
+}
+
+.sub-section-title {
+	padding-left: 2.5rem;
+}
+
+
+
+
+
+
+
+.site-footer {
+  /* Add 2rem of space outside the top edge. */
+  margin-top: 1rem;
+  /* Add 1rem inside the top and bottom edges. */
+  padding-block: 1rem;
+  /* Use a pale blue-gray background. */
+  background: #f4f7fa;
+  /* Draw a 1 CSS-pixel solid gray-blue border along the top. */
+  border-top: 1px solid #cbd5df;
+}
