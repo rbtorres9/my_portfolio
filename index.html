@@ -7,65 +7,78 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
+
+    <!-- HEADER -->
     <header class="site-header">
-        <h1>Ranjho Torres</h1>
-        <nav class="site-nav" aria-label="Primary Navigation">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="interests.html">Interests</a>
-            <a href="personal.html">Personal</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+        <h1 class="my-title">Ranjho Torres</h1>
     </header>
 	
+    <!-- site main container -->
+    <div class="site-container">
+        <!-- sidebar for nav links and footer -->
+        <aside class='site-sidebar'>
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="interests.html">Interests</a>
+                <a href="personal.html">Personal</a>
+                <a href="contact.html">Contact</a>
+            </nav>        
+
+            <footer class="site-footer">
+                <div class="container">
+                    <p>&copy; 2026 My Website. All rights reserved.</p>
+                </div>
+            </footer>        
+        </aside>
 
 
-    <main class="container">
-        <section class="sub-header">
-			<h1>My Portfolio</h1>
-			<h3>A Web Development Project</h3>
-		</section>
-		
-        <section id="about">
-            <h2 class="sub-section-title">About</h2>
+        <main class="container">
+            <section class="sub-header">
+                <div class="container">
+                    <h1>My Portfolio</h1>
+                    <h3>A Web Development Project</h3>
+                </div>
+            </section>
+            
+            <section id="about">
+                <h2 class="sub-section-title">About</h2>
 
-            <ul>
-                <li>Student at UAA</li>
-                <li>BS Computer Science Major</li>
-                <li>I play some <em>"niche"</em> online games.</li>
-            </ul>
+                <ul>
+                    <li>Student at UAA</li>
+                    <li>BS Computer Science Major</li>
+                    <li>I play some <em>"niche"</em> online games.</li>
+                </ul>
 
-            <figure>
-                <img src="images/rat.jpg" alt="me rat" width="240"height="240" />
-                <figcaption>
-					This is a random photo of a rat. <a href="https://www.humaneworld.org/en/resources/rat-right-pet-you">Source</a>
-				</figcaption>
-            </figure>
-        </section>
-
-
-        <section id="my-links">
-            <h2 class="sub-section-title">My Links</h2>
-
-            <ul>
-                <li>
-                    <a href="https://github.com/rbtorres9">GitHub</a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/ranjho-torres-7a6b29415/">LinkedIn</a>
-                </li>
-                <li>
-                    <a href="https://app.joinhandshake.com/profiles/5s73sm">Handshake</a>
-                </li>
-            </ul>
-        </section>
-    </main>
+                <figure>
+                    <img src="images/rat.jpg" alt="me rat" width="240"height="240" />
+                    <figcaption>
+                        This is a random photo of a rat. <a href="https://www.humaneworld.org/en/resources/rat-right-pet-you">Source</a>
+                    </figcaption>
+                </figure>
+            </section>
 
 
-    <footer class="site-footer">
-		<div class="container">
-			<p>&copy; 2026 My Website. All rights reserved.</p>
-		</div>
-    </footer>
+            <section id="my-links">
+                <h2 class="sub-section-title">My Links</h2>
+
+                <ul>
+                    <li>
+                        <a href="https://github.com/rbtorres9">GitHub</a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/ranjho-torres-7a6b29415/">LinkedIn</a>
+                    </li>
+                    <li>
+                        <a href="https://app.joinhandshake.com/profiles/5s73sm">Handshake</a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    
+    </div>
+
+
+
 
     <script>
         console.log(`${document.title} has been loaded successfully.`);
