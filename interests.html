@@ -10,7 +10,10 @@
 
 <body>
     <header class="site-header">
-        <h1>Ranjho Torres</h1>
+        <div class="container">
+            <h1 class="site-title">Ranjho Torres</h1>
+        </div>
+        
         <nav class="site-nav" aria-label="Primary Navigation">
             <a href="index.html">Home</a>
             <a href="interests.html" aria-current="page">Interests</a>
@@ -20,56 +23,63 @@
     </header>
 
     <main class="container">
-        <h1>Interests</h1>
+        <div class="sub-header">
+            <h1>Interests</h1>
+        </div>
 
-        <section class="cs-field">
-            <h2>Computer Science</h2>
+        <section class="container">
+            <h2 class="section-title">Computer Science</h2>
 
-            <h3>Current Skills</h3>
-            <ul id="currentSkills">
-                <li>
-                        <p>Programming Languages</p>
-                        <table id="currentSkills_lang" border="1">
-                            <thead>
-                                <tr>
-                                    <th>Language</th>
-                                    <th>Proficiency Level</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Python</td>
-                                    <td>Intermediate</td>
-                                </tr>
-                                <tr>
-                                    <td>C++</td>
-                                    <td>Intermediate</td>
-                                </tr>
-                                <tr>
-                                    <td>Java</td>
-                                    <td>Intermediate</td>
-                                </tr>
-                                <tr>
-                                    <td>Javascript</td>
-                                    <td>Basic</td>
-                                </tr>
-                                <tr>
-                                    <td>C</td>
-                                    <td>Basic</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                </li>
-                <br>
-                <li>Operating Systems: Windows Commands and Configurations, Basic Linux CLI</li>
-            </ul>
+            <div class="container">
+                <h3>Current Skills</h3>
+                <ul id="currentSkills">
+                    <li>
+                            <table id="currentSkills_lang" border="1">
+                                <caption>Programming Languages</caption>
 
+                                <thead>
+                                    <tr>
+                                        <th>Language</th>
+                                        <th>Proficiency Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Python</td>
+                                        <td>Intermediate</td>
+                                    </tr>
+                                    <tr>
+                                        <td>C++</td>
+                                        <td>Intermediate</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Java</td>
+                                        <td>Intermediate</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Javascript</td>
+                                        <td>Basic</td>
+                                    </tr>
+                                    <tr>
+                                        <td>C</td>
+                                        <td>Basic</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                    </li>
+                    <br>
+                    <li>Operating Systems: Windows Commands and Configurations, Basic Linux CLI</li>
+                </ul>
+            </div>
+
+            <div class="container">
             <h3>Topics of Interests</h3>
-            <ul id="csTopics">
-                <li>Web Development</li>
-                <li>AI Engineering</li>
-                <li>Distributed Systems</li>
-            </ul>
+                <ul id="csTopics">
+                    <li>Web Development</li>
+                    <li>AI Engineering</li>
+                    <li>Distributed Systems</li>
+                </ul>
+            </div>
         </section>
     </main>
 

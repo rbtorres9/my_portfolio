@@ -10,7 +10,10 @@
 
 <body>
     <header class="site-header">
-        <h1>Ranjho Torres</h1>
+        <div class="container">
+            <h1 class="site-title">Ranjho Torres</h1>
+        </div>
+
         <nav class="site-nav" aria-label="Primary Navigation">
             <a href="index.html">Home</a>
             <a href="interests.html">Interests</a>
@@ -20,10 +23,10 @@
     </header>
 
     <main class="container">
-        <h1>Contact Me</h1>
+        <h1 class="sub-header">Contact Me</h1>
 
-        <section class="comment-form-container">
-            <form id="myForm" action="" method="get">
+        <section class="container">
+            <form id="message-form" action="" method="get">
                 <fieldset>
                     <legend>Leave a Message</legend>
 
@@ -65,9 +68,9 @@
 
         </section>
 
-        <section class="my-emails">
+        <section class="container">
             <h3>My Emails</h3>
-            <ul id="myEmails">
+            <ul id="my-emails">
                 <li>rbtorres@alaska.edu</li>
                 <li>torresranjho@gmail.com</li>
             </ul>
@@ -83,7 +86,7 @@
     </footer>
 
     <script>
-    const form = document.getElementById('myForm');
+    const form = document.getElementById('message-form');
     const message = document.getElementById('responseMessage');
 
     form.addEventListener('submit', function(event) {
