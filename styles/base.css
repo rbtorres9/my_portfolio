@@ -1,0 +1,24 @@
+*,
+*::before,
+*::after {
+  /* Include padding and borders in declared width and height; margin remains outside. */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #000000;
+  background: white;
+  font-family: system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+/* title for main page content */
+.sub-header {
+	text-align: center;
+}
+
+/* title for each section in the main container */
+.section-title {
+  text-decoration: underline;
+}

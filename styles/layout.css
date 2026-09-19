@@ -1,0 +1,118 @@
+/**
+ * Layout Styles
+ * -------------------------------------------------------------------
+ * Global site structure rules including header, footer, navigation,
+ * sidebars, main containers, and page grid layouts.
+ */
+
+
+ /* --- HEADER --- */
+.site-header {
+  padding-top: 1rem;
+  /* Use a pale blue-gray background. */
+  background: #b3d0ff;
+
+  /* 'container' approach - align-items instead of text-align */
+  align-items: center;
+  justify-content: space-between;
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+/* making the site title styling distinct */
+.site-title {
+  /* CSS font stack. ref: cssfontstack.com */
+  font-family: Verdana, Geneva, sans-serif; 
+  font-size: 36px; 
+  font-style: normal; 
+  font-variant: normal; 
+  font-weight: 700; 
+  line-height: 26.4px;
+
+  text-align: center;
+  color:#1d5d8f;
+  -webkit-text-stroke: 1px black;
+}
+
+
+/* --- NAVIGATION BAR --- */
+.site-nav {
+    display: flex;
+    flex-direction: column; /* Stack vertically on small screens */
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #204a99;
+    border-top: 2px solid #000000;
+    border-bottom: 2px solid black;
+    width: 100%;
+}
+
+/* Tablet & Desktop Layout */
+@media (min-width: 600px) {
+  .site-nav {
+    flex-direction: row; /* Switch to horizontal row */
+    justify-content: center;
+    padding: 0.5rem max(1rem, calc((100% - 65rem) / 2));
+  }
+}
+.site-nav a {
+	padding: 0.5rem;
+	text-decoration: none;
+	color: white;
+  
+    margin-left: 0.125em;
+    margin-right: 0.125em;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"] {
+    background: #1d5d8f;
+}
+
+/* The attribute selector targets the navigation link whose aria-current value is page. */
+.site-nav a[aria-current="page"] {
+  /* Use a bold font weight. */
+  font-weight: 700;
+
+  /* Move the underline 0.25rem away from the text baseline. */
+  text-underline-offset: 0.25rem;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+  /* Add 2rem of space outside the top edge. */
+  margin-top: 1rem;
+  /* Add 1rem inside the top and bottom edges. */
+  padding-block: 1rem;
+  /* Use a pale blue-gray background. */
+  background: #f4f7fa;
+  /* Draw a 1 CSS-pixel solid gray-blue border along the top. */
+  border-top: 1px solid #cbd5df;
+}
+
+
+/* CONTAINER WRAPPER */
+.container {
+  /* Choose the smaller width: parent width minus 2rem, or 65rem. Leaves room at narrow edges and limits long lines. */
+  width: min(100% - 2rem, 65rem);
+  /* Share unused inline space equally to center this block; left and right in this English horizontal layout. */
+  margin-inline: auto;
+}
+
+/* Flex modifier class for flex layouts */
+.container-flex {
+  display: flex;
+  flex-direction: column; /* Stacks items vertically on mobile */
+  gap: 1.5rem;            /* Spacing between child blocks */
+}
+
+@media (min-width: 768px) {
+  .container-flex {
+    flex-direction: row;  /* Switches to horizontal row on larger screens */
+    align-items: center;
+    justify-content: space-between;
+  }
+}
