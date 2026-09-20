@@ -174,3 +174,45 @@ img + figcaption {
   }
 }
 
+/* --- CARD LIST CONTAINER --- */
+.card-list {
+  list-style: none; /* Removes bullet points */
+  padding: 0;       /* Removes default browser list padding */
+  margin: 0;        /* Removes default browser list margin */
+
+  display: grid;
+  /* Columns automatically scale and wrap down to a 280px minimum */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 20rem));
+  gap: 1.5rem; 
+}
+
+/* --- INDIVIDUAL CARD ITEM --- */
+.card-item {
+  display: flex;
+  flex-direction: column; /* Stacks image, text, and link vertically */
+  background-color: #ffffff;
+  border: 1px solid #cbd5df;
+  border-radius: 8px;
+}
+
+
+/* --- CARD BODY & CONTENT --- */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Ensures card content fills available space */
+}
+
+.card-body h4 {
+  text-align: center;
+  border-bottom: #cbd5df solid 1px;
+  padding-bottom: 1rem;
+}
+
+.card-body h4 + ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  
+}
