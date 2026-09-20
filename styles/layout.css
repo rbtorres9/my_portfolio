@@ -38,6 +38,8 @@
 
 
 /* --- NAVIGATION BAR --- */
+
+/* default "mobile-first" view */
 .site-nav {
     display: flex;
     flex-direction: column; /* Stack vertically on small screens */
@@ -47,6 +49,18 @@
     border-top: 2px solid #000000;
     border-bottom: 2px solid black;
     width: 100%;
+    gap: 0.5rem;
+}
+
+.site-nav a {
+  display:block;
+  width: 100%;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+	text-decoration: none;
+	color: white;
+  text-align: center;
+
 }
 
 /* Tablet & Desktop Layout */
@@ -56,15 +70,20 @@
     justify-content: center;
     padding: 0.5rem max(1rem, calc((100% - 65rem) / 2));
   }
+
+  .site-nav a {
+    display: inline-block;
+    width: auto;
+    padding-inline: 1.5rem;
+    padding-block: 0.5rem;
+	  text-decoration: none;
+	  color: white;
+
+  }
 }
-.site-nav a {
-	padding: 0.5rem;
-	text-decoration: none;
-	color: white;
-  
-    margin-left: 0.125em;
-    margin-right: 0.125em;
-}
+
+
+
 
 .site-nav a:hover,
 .site-nav a:focus-visible,
@@ -77,8 +96,7 @@
   /* Use a bold font weight. */
   font-weight: 700;
 
-  /* Move the underline 0.25rem away from the text baseline. */
-  text-underline-offset: 0.25rem;
+
 }
 
 /* --- FOOTER --- */
@@ -95,6 +113,8 @@
 
 
 /* CONTAINER WRAPPER */
+
+/* "generic" */
 .container {
   /* Choose the smaller width: parent width minus 2rem, or 65rem. Leaves room at narrow edges and limits long lines. */
   width: min(100% - 2rem, 65rem);
@@ -102,17 +122,22 @@
   margin-inline: auto;
 }
 
-/* Flex modifier class for flex layouts */
-.container-flex {
-  display: flex;
-  flex-direction: column; /* Stacks items vertically on mobile */
-  gap: 1.5rem;            /* Spacing between child blocks */
+
+/* main container */
+.main-container {
+  display:flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
+
+
+/* desktop responsive layout */
 @media (min-width: 768px) {
-  .container-flex {
-    flex-direction: row;  /* Switches to horizontal row on larger screens */
-    align-items: center;
-    justify-content: space-between;
+  .main-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 2.5rem;
   }
 }

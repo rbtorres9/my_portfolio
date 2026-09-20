@@ -18,12 +18,22 @@
         <a href="contact.html">Contact</a>
     </nav>
 
-    <main class="container">
-        <div class="sub-header">
-			<h1>My Portfolio</h1>
-			<h3>A Web Development Project</h3>
-		</div>
-		
+    <div class="sub-header">
+        <h1>My Portfolio</h1>
+        <h3>A Web Development Project</h3>
+    </div>
+
+    <main class="container main-container">
+
+        <!-- on desktop, this will be on the left -->
+        <figure>
+            <img src="images/rat.jpg" alt="me rat" />
+            <figcaption>
+                This is a random photo of a rat (full width). 
+                <a href="https://www.humaneworld.org/en/resources/rat-right-pet-you">Source</a>
+            </figcaption>
+        </figure>
+        <div class="container">
         <section class="container">
             <h2 class="section-title">About</h2>
             <ul>
@@ -31,20 +41,11 @@
                 <li>BS Computer Science Major</li>
                 <li>I play some <em>"niche"</em> online games.</li>
             </ul>
-
-            <figure>
-                <img src="images/rat.jpg" alt="me rat" />
-                <figcaption>
-					This is a random photo of a rat (full width). 
-                    <a href="https://www.humaneworld.org/en/resources/rat-right-pet-you">Source</a>
-				</figcaption>
-            </figure>
         </section>
 
-
+        <!-- on desktop, this container will be on the right -->
         <section class="container">
             <h2 class="section-title">My Links</h2>
-
             <ul id="my-links">
                 <li>
                     <a href="https://github.com/rbtorres9">GitHub</a>
@@ -57,6 +58,15 @@
                 </li>
             </ul>
         </section>
+
+        </div>
+
+
+    
+
+
+
+
     </main>
 
 

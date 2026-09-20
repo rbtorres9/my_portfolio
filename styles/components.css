@@ -11,22 +11,19 @@
 /* .table-container: the wrapper around the wide table. */
 .table-container {
   /* Allow horizontal scrolling inside this wrapper only when content is too wide. */
-  overflow-x: auto;
+  width: 100%;
+  overflow-x: auto; /* Adds horizontal scrollbar ONLY when content overflows */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  margin-block: 1rem;
 }
 
 /* table: all tables. */
 table {
   /* Use the full available width of the containing block; border-box includes padding and border. */
   width: 100%;
-  /* Keep the table at least 42rem wide for readable columns; its wrapper can scroll on narrow screens. */
-  min-width: 42rem;
   /* Merge neighboring table-cell borders into shared borders. */
   border-collapse: collapse;
-
-  /* this makes the bullet point to point at the caption line
-  instead of the table */
-  display:inline-table;
-  vertical-align: top;
+  display: table;
 }
 
 /* caption: the title of an HTML table. */
@@ -37,8 +34,6 @@ caption {
   font-weight: 700;
   /* Align inline content, including text, to the left. */
   text-align: left;
-
-
 }
 
 /* th and td: table header cells and table data cells. */
@@ -50,6 +45,7 @@ td {
   padding: 0.75rem;
   /* Align inline content, including text, to the left. */
   text-align: left;
+  white-space: nowrap;
 }
 
 /* thead: the group of table header rows. */
@@ -75,11 +71,30 @@ legend {
   font-size: 20px;  
 }
 
+/* label + textarea grouping - default (mobile first) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* desktop breakpoint */
+@media (min-width: 600px) {
+  .form-group-row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .form-group-stacked {
+    flex-direction: column;
+  }
+}
+
+
 label {
   /* Use block layout so this element occupies its own line in normal flow. */
   display: block;
-  /* Add 0.75rem of outer space above the label. */
-  margin-top: 0.75rem;
+  margin: 0.5rem;
   /* Use a bold font weight. */
   font-weight: 700;
 }
@@ -95,6 +110,10 @@ textarea {
   border: 1px solid #cbd5df;
   /* Inherit the parent font settings so controls match surrounding text. */
   font: inherit;
+}
+
+textarea {
+  resize: none;
 }
 
 /* button targets native buttons; .button targets any element carrying the button class. Styling a class does not add native button behavior. */
@@ -126,7 +145,7 @@ img {
   max-width: 100%;
   height: auto;
 
-  border: 1px solid #cbd5df;
+  border: 5px solid #cbd5df;
 }
 
 /* targets figcation immediately after img tag */
@@ -136,10 +155,22 @@ img + figcaption {
 }
 
 /* PERSONAL LINKS & EMAIL LIST STYLING */ 
-/* style horizontally */
+/* mobile-first */
 #my-links, #my-emails {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
 }
+
+/* for desktop */
+/* style horizontally */
+@media (min-width:600px) {
+  #my-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  }
+}
+
