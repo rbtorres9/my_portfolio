@@ -41,16 +41,30 @@
 
 /* default "mobile-first" view */
 .site-nav {
+  display: flex;
+  flex-direction: column; /* Stack vertically on small screens */
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #204a99;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid black;
+  width: 100%;
+  gap: 0.5rem;
 
-    display: flex;
-    flex-direction: column; /* Stack vertically on small screens */
-    align-items: center;
-    padding: 0.5rem 1rem;
-    background: #204a99;
-    border-top: 2px solid #000000;
-    border-bottom: 2px solid black;
-    width: 100%;
-    gap: 0.5rem;
+  cursor: pointer; /* Indicates the full navbar area is clickable on mobile */
+  user-select: none;
+}
+
+.site-nav ul {
+  list-style:none;
+  display:flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+
+}
+.site-nav li {
+  padding-inline: 0.25rem;
 }
 
 .site-nav a {
@@ -64,6 +78,10 @@
 
 }
 
+.disable-btn {
+  display:none;
+}
+
 /* Tablet & Desktop Layout */
 @media (min-width: 600px) {
   .site-nav {
@@ -75,17 +93,58 @@
     position: sticky;
     top: 0;
     z-index: 1000;
+
+    cursor: default;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+  }
+  .site-nav ul li {
+    display:block !important;
+  }
+
+  .collapse-expand {
+    display: none;
   }
 
   .site-nav a {
     display: inline-block;
     width: auto;
-    padding-inline: 1.5rem;
-    padding-block: 0.5rem;
-	  text-decoration: none;
-	  color: white;
+  }
+
+  /* The Dismiss "X" Button */
+  .disable-btn {
+    display: none; /* Hidden by default until sticky mode is active */
+    position: absolute;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    padding: .5rem;
+    margin: auto;
 
   }
+
+  /* Show "X" button ONLY when the navbar is actively sticky */
+  .site-nav.is-sticky .disable-btn {
+    display: inline-block;
+  }
+
+  /* STATE: Unpinned (Disabled Sticky Behavior) */
+  .site-nav.unpinned {
+    position: static !important; /* Forces nav back into normal document flow */
+  }
+
+  /* Hide the "X" button once unpinned */
+  .site-nav.unpinned .disable-btn {
+    display: none !important;
+  }
+
+
+
 }
 
 .site-nav a:hover,
