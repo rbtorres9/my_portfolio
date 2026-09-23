@@ -41,6 +41,7 @@
 
 /* default "mobile-first" view */
 .site-nav {
+
     display: flex;
     flex-direction: column; /* Stack vertically on small screens */
     align-items: center;
@@ -69,6 +70,11 @@
     flex-direction: row; /* Switch to horizontal row */
     justify-content: center;
     padding: 0.5rem max(1rem, calc((100% - 65rem) / 2));
+
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
   }
 
   .site-nav a {
