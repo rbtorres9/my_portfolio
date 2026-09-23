@@ -15,15 +15,16 @@ if (form && message) {
 };
 
 
-/* Sticky Nav Bar Behaviour */ 
+var nav = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('DOM loaded');
-  const nav = document.getElementById('site-nav');
+  nav = document.getElementById('site-nav');
   const dismissBtn = document.getElementById('disable-btn');
   
-  nav && console.log("Navigation bar is detected.");
-  dismissBtn && console.log("X button is detected.");
+  /* Sticky Nav Bar Behaviour */ 
+  (nav ? console.log("Navigation bar is detected for use in Sticky Nav Bar Behaviour") : console.log("error nav bar"));
+  (dismissBtn ? console.log("X button is detected for use in Sticky Nav Bar Behaviour"): console.log("eror X button"));
 
   if (!nav || !dismissBtn) return;
 
@@ -46,6 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.classList.add('unpinned');
     nav.classList.remove('is-sticky');
   });
+
+
+
 });
+
+
+/* NAV BAR COLLAPSE/EXPAND BEHAVIOUR */
+nav && console.log("Nav bar is detected for use in collapse/expand behaviour.");
 
 
