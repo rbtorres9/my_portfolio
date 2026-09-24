@@ -13,8 +13,6 @@
     </header>
 
     <nav id='site-nav' class="site-nav" aria-label="Primary Navigation">
-        <!-- navbar 'button' for collapse/expand in 'mobile' view -->
-        <span class='collapse-expand' aria-hidden="true"><strong>V</strong></span>
         <ul>
             <li>
                 <a href="index.html" aria-current="page">Home</a>
@@ -23,6 +21,7 @@
             <li><a href="personal.html">Personal</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
+        <!-- navbar 'button' for disabling pinned-on-top setting until page is refreshed -->
         <button id="disable-btn" 
             class="disable-btn" 
             aria-label="Disable sticky navigation" 
@@ -39,10 +38,12 @@
 
         <!-- on desktop, this will be on the left -->
         <figure>
-            <img src="images/rat.jpg" alt="me rat" />
-            <figcaption>
-                This is a random photo of a rat (full width). 
+            <img src="images/rat.jpg" alt="me rat" id="toggle-img" />
+            <figcaption id="figure-caption">
+                <p>This is a random photo of a rat (full width). 
                 <a href="https://www.humaneworld.org/en/resources/rat-right-pet-you">Source</a>
+                </p>
+                <p>Click the image for surprise.</p>
             </figcaption>
         </figure>
         <div class="container">

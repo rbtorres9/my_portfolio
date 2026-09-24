@@ -1,60 +1,78 @@
 console.log(`${document.title} has been loaded successfully.`);
 
 
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM loaded');
-});
 
 // contact.html
-const form = document.getElementById('message-form');
-const message = document.getElementById('responseMessage');
+let form, message;
+try {
+  form = document.getElementById('message-form');
+  message = document.getElementById('responseMessage');
+} catch (error) {
+    console.error(error.message);
+}  
 
 if (form && message) {
     form.addEventListener('submit', function(event) {
         event.preventDefault();
         message.textContent = "Submitted!";
     });
-};
-
-
-
-  nav = document.getElementById('site-nav');
-  const dismissBtn = document.getElementById('disable-btn');
-  
-  /* Sticky Nav Bar Behaviour */ 
-  (nav ? console.log("Navigation bar is detected for use in Sticky Nav Bar Behaviour") : console.log("error nav bar"));
-  (dismissBtn ? console.log("X button is detected for use in Sticky Nav Bar Behaviour"): console.log("eror X button"));
-
-  function sticky_nav(nav, btn) {
-    if (!nav || !btn) return;
-
-    // Track if sticky mode is currently active
-    window.addEventListener('scroll', () => {
-      // If user has dismissed sticky mode for this session, do nothing
-      if (nav.classList.contains('unpinned')) return;
-
-      // Check if nav has scrolled to top edge (active sticky state)
-      if (window.scrollY > 100) {
-        nav.classList.add('is-sticky');
-      } else {
-        nav.classList.remove('is-sticky');
-      }
-    });
-
-  // Handle "X" button click
-    dismissBtn.addEventListener('click', () => {
-      // Disable sticky behavior and revert back to normal flow position
-      nav.classList.add('unpinned');
-      nav.classList.remove('is-sticky');
-
-    });
   }
 
 
+/* Sticky Nav Bar Behaviour */ 
+let nav, dismissBtn;
+try {
+  nav = document.getElementById('site-nav');
+  dismissBtn = document.getElementById('disable-btn');
+
+  (nav ? console.log("Navigation bar is detected for use in Sticky Nav Bar Behaviour") : console.log("error nav bar"));
+  (dismissBtn ? console.log("X button is detected for use in Sticky Nav Bar Behaviour"): console.log("eror X button"));
+} catch (error) {
+  console.error(error.message);
+}
+
+if (nav && dismissBtn) { 
+  // Track if sticky mode is currently active
+  window.addEventListener('scroll', () => {
+    // If user has dismissed sticky mode for this session, do nothing
+    if (nav.classList.contains('unpinned')) return;
+
+    // Check if nav has scrolled to top edge (active sticky state)
+    if (window.scrollY > 100) {
+      nav.classList.add('is-sticky');
+    } else {
+      nav.classList.remove('is-sticky');
+    }
+  });
+
+  // Handle "X" button click
+  dismissBtn.addEventListener('click', () => {
+    // Disable sticky behavior and revert back to normal flow position
+    nav.classList.add('unpinned');
+    nav.classList.remove('is-sticky');
+
+    console.log("Pinned nav bar disabled. Refresh the page to restore the behviour.")
+  });
+}
 
 
+/* IMAGE SWITCH BEHAVIOUR */
 
-/* NAV BAR COLLAPSE/EXPAND BEHAVIOUR */
-nav && console.log("Nav bar is detected for use in collapse/expand behaviour.");
+const image = document.getElementById('toggle-img');
+const caption = document.getElementById('figure-caption');
 
+if (image) {
+  const image1 = 'images/rat.jpg';
+  const image2 = 'images/rat-surprise.jpg';
+  const orig_caption = caption ? caption.innerHTML : '';
 
+  image.addEventListener('click', () => {
+    if (image.src.includes('rat.jpg')) {
+      image.src = image2;
+      caption.innerHTML = 'SURPRISE!!! <a href=\"https://www.pinterest.com/pin/adorable-marty-mouse-surprises-everyone--430797520596942232/\"> Source <\/a>';
+    } else {
+      image.src = image1;
+      caption.innerHTML = orig_caption;
+    }
+  });
+}
