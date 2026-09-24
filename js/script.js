@@ -1,6 +1,9 @@
 console.log(`${document.title} has been loaded successfully.`);
 
 
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM loaded');
+});
 
 // contact.html
 const form = document.getElementById('message-form');
@@ -11,14 +14,10 @@ if (form && message) {
         event.preventDefault();
         message.textContent = "Submitted!";
     });
-
 };
 
 
-var nav = null;
 
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM loaded');
   nav = document.getElementById('site-nav');
   const dismissBtn = document.getElementById('disable-btn');
   
@@ -26,31 +25,33 @@ document.addEventListener('DOMContentLoaded', () => {
   (nav ? console.log("Navigation bar is detected for use in Sticky Nav Bar Behaviour") : console.log("error nav bar"));
   (dismissBtn ? console.log("X button is detected for use in Sticky Nav Bar Behaviour"): console.log("eror X button"));
 
-  if (!nav || !dismissBtn) return;
+  function sticky_nav(nav, btn) {
+    if (!nav || !btn) return;
 
-  // Track if sticky mode is currently active
-  window.addEventListener('scroll', () => {
-    // If user has dismissed sticky mode for this session, do nothing
-    if (nav.classList.contains('unpinned')) return;
+    // Track if sticky mode is currently active
+    window.addEventListener('scroll', () => {
+      // If user has dismissed sticky mode for this session, do nothing
+      if (nav.classList.contains('unpinned')) return;
 
-    // Check if nav has scrolled to top edge (active sticky state)
-    if (window.scrollY > 100) {
-      nav.classList.add('is-sticky');
-    } else {
-      nav.classList.remove('is-sticky');
-    }
-  });
+      // Check if nav has scrolled to top edge (active sticky state)
+      if (window.scrollY > 100) {
+        nav.classList.add('is-sticky');
+      } else {
+        nav.classList.remove('is-sticky');
+      }
+    });
 
   // Handle "X" button click
-  dismissBtn.addEventListener('click', () => {
-    // Disable sticky behavior and revert back to normal flow position
-    nav.classList.add('unpinned');
-    nav.classList.remove('is-sticky');
-  });
+    dismissBtn.addEventListener('click', () => {
+      // Disable sticky behavior and revert back to normal flow position
+      nav.classList.add('unpinned');
+      nav.classList.remove('is-sticky');
+
+    });
+  }
 
 
 
-});
 
 
 /* NAV BAR COLLAPSE/EXPAND BEHAVIOUR */
