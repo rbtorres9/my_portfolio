@@ -1,4 +1,4 @@
-console.log(`${document.title} has been loaded successfully.`);
+console.info(`${document.title} has been loaded successfully.`);
 
 
 
@@ -25,8 +25,8 @@ try {
   nav = document.getElementById('site-nav');
   dismissBtn = document.getElementById('disable-btn');
 
-  (nav ? console.log("Navigation bar is detected for use in Sticky Nav Bar Behaviour") : console.log("error nav bar"));
-  (dismissBtn ? console.log("X button is detected for use in Sticky Nav Bar Behaviour"): console.log("eror X button"));
+  (nav ? console.info("Navigation bar is detected for use in Sticky Nav Bar Behaviour") : console.log("error nav bar"));
+  (dismissBtn ? console.info("X button is detected for use in Sticky Nav Bar Behaviour"): console.log("eror X button"));
 } catch (error) {
   console.error(error.message);
 }
@@ -69,7 +69,7 @@ if (image) {
   image.addEventListener('click', () => {
     if (image.src.includes('rat.jpg')) {
       image.src = image2;
-      caption.innerHTML = 'SURPRISE!!! <a href=\"https://www.pinterest.com/pin/adorable-marty-mouse-surprises-everyone--430797520596942232/\"> Source <\/a>';
+      caption.innerHTML = 'SURPRISE!!! <a href=\"https://www.pinterest.com/pin/adorable-marty-mouse-surprises-everyone--430797520596942232/\" target=\"_blank\" rel=\"noopener noreferrer\"> Source <\/a> <p>Click again to restore to previous image. <\/p>';
     } else {
       image.src = image1;
       caption.innerHTML = orig_caption;

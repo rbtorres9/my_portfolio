@@ -16,11 +16,21 @@
         </div>
     </header>
 
-    <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="interests.html">Interests</a>
-        <a href="personal.html" aria-current="page">Personal</a>
-        <a href="contact.html">Contact</a>
+    <nav id='site-nav' class="site-nav" aria-label="Primary Navigation">
+        <ul>
+            <li>
+                <a href="index.html" aria-current="page">Home</a>
+            </li>
+            <li><a href="interests.html">Interests</a></li>
+            <li><a href="personal.html">Personal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- navbar 'button' for disabling pinned-on-top setting until page is refreshed -->
+        <button id="disable-btn" 
+            class="disable-btn" 
+            aria-label="Disable sticky navigation" 
+            title="Unpin Navigation Bar"
+            >&times;</button>
     </nav>
     
     <main class="container">
@@ -41,6 +51,11 @@
 
         <section class="container">
             <h2 class="section-title">Hobbies</h2>
+            <div class="filter-controls">
+                <button type="button" data-filter="all" aria-pressed="true">Display All</button>
+                <button type="button" data-filter="music" aria-pressed="false">Music</button>
+                <button type="button" data-filter="games" aria-pressed="false">Games</button>
+            </div>
             <ul class="card-list" id="hobbies-topic">
                 <li class="card-item">
                     <div class="card-body">

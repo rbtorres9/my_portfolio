@@ -13,16 +13,24 @@
         <div class="container">
             <h1 class="site-title">Ranjho Torres</h1>
         </div>
-
-
     </header>
 
-    <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="interests.html">Interests</a>
-        <a href="personal.html">Personal</a>
-        <a href="contact.html" aria-current="page">Contact</a>
-    </nav>    
+    <nav id='site-nav' class="site-nav" aria-label="Primary Navigation">
+        <ul>
+            <li>
+                <a href="index.html" aria-current="page">Home</a>
+            </li>
+            <li><a href="interests.html">Interests</a></li>
+            <li><a href="personal.html">Personal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- navbar 'button' for disabling pinned-on-top setting until page is refreshed -->
+        <button id="disable-btn" 
+            class="disable-btn" 
+            aria-label="Disable sticky navigation" 
+            title="Unpin Navigation Bar"
+            >&times;</button>
+    </nav>
 
     <h1 class="sub-header">Contact Me</h1>
 
