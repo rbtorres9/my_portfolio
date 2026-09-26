@@ -1,14 +1,13 @@
 console.info(`${document.title} has been loaded successfully.`);
 
 
-
 // contact.html
 let form, message;
 try {
   form = document.getElementById('message-form');
   message = document.getElementById('responseMessage');
 } catch (error) {
-    console.error(error.message);
+  console.error(error.message);
 }  
 
 if (form && message) {
@@ -75,4 +74,90 @@ if (image) {
       caption.innerHTML = orig_caption;
     }
   });
+}
+
+
+/* 
+personal.html
+Hobbies
+Card Toggle Filters
+*/
+let container;
+try {
+  container = document.getElementById('card-container');
+} catch (error) {
+  console.error(error.message);
+}
+
+if (container) {
+  const categoriesData = [
+    {
+      category: 'Music', subcategories: [
+        { name: 'Instruments', items: ['Guitar', 'Piano'] },
+        { name: 'Genres', items: ['Jazz', 'Classical', 'Pop', 'Rock']},
+      ]
+    },
+    {
+      category: 'Games', subcategories: [
+        { name: 'Current Games', items: ['DOTA2', 'WWM', 'LOA', 'WUWA'] },
+        { name: 'Genres', items: ['MOBA', 'MMORPG', 'FPS', 'Anime-style', 'Gacha']},
+      ]
+    }
+  ];
+
+  const filter_controls = { active: 'All' };    // JS render function applier
+  const filterButtons = document.querySelectorAll("[data-filter]");   // CSS active filter applier
+
+
+  function renderCards() {
+    let cardsToRender = [];
+
+    if (filter_controls.active === 'All') {
+      cardsToRender = categoriesData.map (cat => {
+        const bodyItems = cat.subcategories.map(sub => {
+          return `<li><strong>${sub.name}:</strong> ${sub.items.join(', ')}</li>`
+        }).join('');
+
+        return { card_title: cat.category, card_body: `<ul>${bodyItems}</ul>` };
+      });
+    } 
+    else {
+        const selectedCategory = categoriesData.find(cat => cat.category === filter_controls.active);
+
+        if (selectedCategory) {
+          cardsToRender = selectedCategory.subcategories.map(sub => {
+            const listItems = sub.items.map(item => `<li>${item}</li>`).join('');
+
+            return {card_title: sub.name, card_body: `<ul>${listItems}</ul>`};
+          });
+        }
+    }
+
+    container.innerHTML = cardsToRender.map(card => `
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">${card.card_title}</h3>
+        </div>
+        <div class="card-body">
+          ${card.card_body}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // By default, "Enable" 'All' toggle button
+  renderCards();
+
+  // when filters are pressed
+  function setFilter(selectedFilter) {
+    filter_controls.active = selectedFilter;
+
+    filterButtons.forEach(button => {
+      const buttonFilter = button.dataset.filter || button.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
+      button.setAttribute('aria-pressed', buttonFilter === selectedFilter ? 'true' : 'false');
+    });
+
+    renderCards();
+  }
+
 }

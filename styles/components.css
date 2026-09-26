@@ -174,45 +174,81 @@ img + figcaption {
   }
 }
 
-/* --- CARD LIST CONTAINER --- */
-.card-list {
-  list-style: none; /* Removes bullet points */
-  padding: 0;       /* Removes default browser list padding */
-  margin: 0;        /* Removes default browser list margin */
 
+/* --- CARD GRID CONTAINER --- */
+.card-grid,
+#card-container {
   display: grid;
-  /* Columns automatically scale and wrap down to a 280px minimum */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 20rem));
-  gap: 1.5rem; 
+  /* Fluid responsive grid: items maintain a min width of 17.5rem (280px) 
+     and fill equal fractions of space without needing @media queries */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.5rem; /* Spacing between cards */
+  width: 100%;
+  margin-block: 1.5rem;
 }
 
 /* --- INDIVIDUAL CARD ITEM --- */
-.card-item {
+.card {
   display: flex;
-  flex-direction: column; /* Stacks image, text, and link vertically */
+  flex-direction: column; /* Stacks header on top, body on bottom */
   background-color: #ffffff;
   border: 1px solid #cbd5df;
   border-radius: 8px;
+  overflow: hidden; /* Keeps child borders aligned with card corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 
-/* --- CARD BODY & CONTENT --- */
+/* --- CARD HEADER (Top) --- */
+.card-header {
+  padding: 1rem 1.25rem;
+  background-color: #f4f7fa;
+  border-bottom: 1px solid #cbd5df;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --- CARD BODY (Bottom) --- */
 .card-body {
   display: flex;
   flex-direction: column;
-  flex: 1; /* Ensures card content fills available space */
+  flex: 1; /* Fills remaining height so cards in a row stay equal height */
+  padding: 1.25rem;
 }
 
-.card-body h4 {
-  text-align: center;
-  border-bottom: #cbd5df solid 1px;
-  padding-bottom: 1rem;
-}
-
-.card-body h4 + ul {
+/* Dynamic list inside card body */
+.card-body ul {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem; /* Space between bulleted/nested items */
+  padding-left: 1.25rem; 
+  margin: 0;
+}
+
+.card-body li {
+  line-height: 1.4;
+}
+
+.card-body li strong {
+  color: #000000;
+}
+
+/* FILTER CONTAINER AND BUTTONS */
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  padding-bottom: 1rem;
-  
+}
+
+.filter-controls button[aria-pressed="true"] {
+  background: #01233d;
+  outline: 3px solid #a5987d;
+  outline-offset: 2px;
 }

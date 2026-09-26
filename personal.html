@@ -18,11 +18,9 @@
 
     <nav id='site-nav' class="site-nav" aria-label="Primary Navigation">
         <ul>
-            <li>
-                <a href="index.html" aria-current="page">Home</a>
-            </li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="interests.html">Interests</a></li>
-            <li><a href="personal.html">Personal</a></li>
+            <li><a href="personal.html"  aria-current="page">Personal</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
         <!-- navbar 'button' for disabling pinned-on-top setting until page is refreshed -->
@@ -52,30 +50,11 @@
         <section class="container">
             <h2 class="section-title">Hobbies</h2>
             <div class="filter-controls">
-                <button type="button" data-filter="all" aria-pressed="true">Display All</button>
-                <button type="button" data-filter="music" aria-pressed="false">Music</button>
-                <button type="button" data-filter="games" aria-pressed="false">Games</button>
+                <button data-filter='All' onclick="setFilter('All', this)" aria-pressed="true">All</button>
+                <button data-filter='Music' onclick="setFilter('Music', this)" aria-pressed="false">Music</button>
+                <button data-filter='Games' onclick="setFilter('Games', this)" aria-pressed="false">Games</button>
             </div>
-            <ul class="card-list" id="hobbies-topic">
-                <li class="card-item">
-                    <div class="card-body">
-                        <h4>Music</h4>
-                        <ul>
-                            <li><strong>Instruments:</strong> guitar, some piano</li>
-                            <li><strong>Genres of Interests:</strong> jazz, classical, japanese, filipino</li>
-                            <li>Some knowledge in music theory</li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="card-item">
-                    <div class="card-body">
-                        <h4>Games</h4>
-                        <ul>
-                            <li><strong>Current Games:</strong> DOTA2, LA, WWM</li>
-                            <li><strong>Genres:</strong> MOBA, MMORPG</li>
-                        </ul>
-                    </div>
-                </li>
+            <main id="card-container" class="card-grid"></main>
                 
             </ul>
         </section>
