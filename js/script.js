@@ -59,6 +59,7 @@ if (nav && dismissBtn) {
 
 const image = document.getElementById('toggle-img');
 const caption = document.getElementById('figure-caption');
+const click_caption = document.getElementById('click-caption');
 
 if (image) {
   const image1 = 'images/rat.jpg';
@@ -74,6 +75,9 @@ if (image) {
       caption.innerHTML = orig_caption;
     }
   });
+
+  click_caption.hidden = false;
+
 }
 
 
@@ -82,82 +86,124 @@ personal.html
 Hobbies
 Card Toggle Filters
 */
-let container;
-try {
-  container = document.getElementById('card-container');
-} catch (error) {
-  console.error(error.message);
-}
+const container = document.getElementById('card-container');
+const controls = document.querySelector('.filter-controls');
 
-if (container) {
-  const categoriesData = [
-    {
-      category: 'Music', subcategories: [
-        { name: 'Instruments', items: ['Guitar', 'Piano'] },
-        { name: 'Genres', items: ['Jazz', 'Classical', 'Pop', 'Rock']},
-      ]
-    },
-    {
-      category: 'Games', subcategories: [
-        { name: 'Current Games', items: ['DOTA2', 'WWM', 'LOA', 'WUWA'] },
-        { name: 'Genres', items: ['MOBA', 'MMORPG', 'FPS', 'Anime-style', 'Gacha']},
-      ]
-    }
-  ];
+if (container && controls) {
+  const buttons = controls.querySelectorAll('[data-filter]');
+  // selects cards with "data-category" label 
+  // i.e. <article class="card" data-category="Music">
 
-  const filter_controls = { active: 'All' };    // JS render function applier
-  const filterButtons = document.querySelectorAll("[data-filter]");   // CSS active filter applier
+  const summaryCards = container.querySelectorAll('.card[data-category]');
 
+  // create card for containing subcategories
+  // category: Music, Games - Selected from the toggle
+  // card-header -> [ card-title = content-label ]
+  //                [ -------------------------- ]
+  // card-body   -> [ ul                         ]
+  //                [    items as li             ]
+  function createCard(category, title, items) {
 
-  function renderCards() {
-    let cardsToRender = [];
+    // create card layout
+    const card = document.createElement('article');
+    card.className = 'card';
+    // makes data-detail "label" for the card
+    // "category" cards would have data-category="..."
+    // "subcategory" cards would have data-detail="..."
+    card.dataset.detail = category;
+    // hidden by default
+    card.hidden = true;
 
-    if (filter_controls.active === 'All') {
-      cardsToRender = categoriesData.map (cat => {
-        const bodyItems = cat.subcategories.map(sub => {
-          return `<li><strong>${sub.name}:</strong> ${sub.items.join(', ')}</li>`
-        }).join('');
+    const header = document.createElement('div');
+    header.className = 'card-header';
+    const heading = document.createElement('h3');
+    heading.className = 'card-title';
+    heading.textContent = title;
+    header.append(heading);
 
-        return { card_title: cat.category, card_body: `<ul>${bodyItems}</ul>` };
-      });
-    } 
-    else {
-        const selectedCategory = categoriesData.find(cat => cat.category === filter_controls.active);
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    const list = document.createElement('ul');
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.append(li);
+    });
+    body.append(list);
 
-        if (selectedCategory) {
-          cardsToRender = selectedCategory.subcategories.map(sub => {
-            const listItems = sub.items.map(item => `<li>${item}</li>`).join('');
-
-            return {card_title: sub.name, card_body: `<ul>${listItems}</ul>`};
-          });
-        }
-    }
-
-    container.innerHTML = cardsToRender.map(card => `
-      <article class="card">
-        <div class="card-header">
-          <h3 class="card-title">${card.card_title}</h3>
-        </div>
-        <div class="card-body">
-          ${card.card_body}
-        </div>
-      </article>
-    `).join('');
+    card.append(header, body);
+    return card;
   }
 
-  // By default, "Enable" 'All' toggle button
-  renderCards();
 
-  // when filters are pressed
-  function setFilter(selectedFilter) {
-    filter_controls.active = selectedFilter;
+  // category card -> subcategory card happens here
+  summaryCards.forEach(summary => {
+    const category = summary.dataset.category;
 
-    filterButtons.forEach(button => {
-      const buttonFilter = button.dataset.filter || button.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
-      button.setAttribute('aria-pressed', buttonFilter === selectedFilter ? 'true' : 'false');
+    // selects each card-content list from category card
+    summary.querySelectorAll('.card-content li').forEach(line => {
+      const label = line.querySelector('.content-label');
+      if (!label) return;
+
+      // trims out special characters from the content-label
+      // "Instruments:" -> "Instruments"
+      // this becomes the card-title inside the card-header
+      const title = label.textContent.replace(/:\s*$/, '').trim();
+      // example line: "Instruments: Guitar, Piano"
+      // .slice("Instruments:".length) -> " Guitar, Piano"
+      // .split(',') -> [ " Guitar", " Piano" ]
+      // .map(item => item.trim()) -> [ " Guitar".trim(), " Piano".trim() ]
+      // .filter(Boolean): drops empty strings
+      const items = line.textContent
+        .slice(label.textContent.length)
+        .split(',')
+        .map(item => item.trim())
+        .filter(Boolean);
+
+      // inserts the data extracted from above into a card generator function (they are hidden by default)
+      container.append(createCard(category, title, items));
+    });
+  });
+
+  // selects the new cards with "label" "data-detail"
+  const detailCards = container.querySelectorAll('.card[data-detail]');
+
+  function setFilter(category) {
+    let showAll;
+    if (category === 'All') {
+      showAll = true;
+    } else {
+      showAll = false;
+    }
+
+    // show all cards when All is active tiggle (showAll = true -> hidden = false) 
+    summaryCards.forEach(card => {
+      card.hidden = !showAll;
     });
 
-    renderCards();
+    // set hidden state of "data-detail" cards according to category
+    detailCards.forEach(card => {
+      if (card.dataset.detail === category) {
+        card.hidden = false;
+      } else {
+        card.hidden = true;
+      }
+    });
+
+    buttons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === category));
+    });
   }
 
+  // add event listener on the filter-controls
+  // if btn is clicked, run setFilter function with data-filter="<category>"
+  controls.addEventListener('click', event => {
+    const btn = event.target.closest('[data-filter]');
+    if (btn) {
+      setFilter(btn.dataset.filter);
+    }
+
+  });
+
+  controls.hidden = false;
 }

@@ -44,19 +44,50 @@
                 <li>
                     <p>Brief experience as ITS Helpdesk Student Assistant in UAA.</p>
                 </li>
+                <li>Currently Internship in IT Services at State of Alaska DFCS</li>
             </ul>
         </section>
 
+        <!-- CARDS CONTAINER BEHAVIOUR -->
         <section class="container">
             <h2 class="section-title">Hobbies</h2>
-            <div class="filter-controls">
-                <button data-filter='All' onclick="setFilter('All', this)" aria-pressed="true">All</button>
-                <button data-filter='Music' onclick="setFilter('Music', this)" aria-pressed="false">Music</button>
-                <button data-filter='Games' onclick="setFilter('Games', this)" aria-pressed="false">Games</button>
+            <div class="filter-controls" hidden>
+                <button type="button" data-filter="All" aria-pressed="true">All</button>
+                <button type="button" data-filter="Music" aria-pressed="false">Music</button>
+                <button type="button" data-filter="Games" aria-pressed="false">Games</button>
             </div>
-            <main id="card-container" class="card-grid"></main>
-                
-            </ul>
+
+            <!-- 
+            card-header -> [          card-title          ]
+                           [ ---------------------------- ]
+            card-body   -> [ card-content as ul           ]
+                           [   content-label: "text" as li]
+            -->
+            <div id="card-container" class="card-grid">
+                <article class="card" data-category="Music">
+                    <div class="card-header">
+                        <h3 class="card-title">Music</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="card-content">
+                            <li><span class="content-label">Instruments:</span> Guitar, Piano</li>
+                            <li><span class="content-label">Music Genres:</span> Jazz, Classical, Pop, Rock</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card" data-category="Games">
+                    <div class="card-header">
+                        <h3 class="card-title">Games</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="card-content">
+                            <li><span class="content-label">Current Games:</span> DOTA2, WWM, LOA, WUWA</li>
+                            <li><span class="content-label">Game Genres:</span> MOBA, MMORPG, FPS, Anime-style, Gacha</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
         </section>
 
     </main>

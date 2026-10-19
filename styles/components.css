@@ -175,9 +175,20 @@ img + figcaption {
 }
 
 
+/* Hide elements tagged with 'hidden' */
+/* Current target elements: 
+  button filter: without JS, hide this by default
+  sentence on home page "click for surprise": without JS (for image toggling), hide this by default
+*/
+[hidden] {
+  display: none !important;
+}
+
 /* --- CARD GRID CONTAINER --- */
-.card-grid,
-#card-container {
+
+
+
+.card-grid {
   display: grid;
   /* Fluid responsive grid: items maintain a min width of 17.5rem (280px) 
      and fill equal fractions of space without needing @media queries */
@@ -195,8 +206,6 @@ img + figcaption {
   border: 1px solid #cbd5df;
   border-radius: 8px;
   overflow: hidden; /* Keeps child borders aligned with card corners */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 
@@ -251,4 +260,14 @@ img + figcaption {
   background: #01233d;
   outline: 3px solid #a5987d;
   outline-offset: 2px;
+}
+
+.filter-controls button:focus-visible {
+  outline: 3px solid #cb9c3f;
+  outline-offset: 2px;
+}
+
+/* card-content label */
+.content-label {
+  font-weight: bold;
 }
