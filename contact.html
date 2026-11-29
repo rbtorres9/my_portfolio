@@ -6,6 +6,7 @@
     <title>Contact - Portfolio Shell - CSCE A490 Web Development</title>
     <link rel="stylesheet" href="styles/main.css">
     <script src="js/script.js" defer></script>
+    <script src="js/contact.js" defer></script>
 </head>
 
 <body>
@@ -18,7 +19,7 @@
     <nav id='site-nav' class="site-nav" aria-label="Primary Navigation">
         <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="interests.html">Interests</a></li>
+            <li><a href="skills.html">Skills</a></li>
             <li><a href="personal.html">Personal</a></li>
             <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
@@ -31,11 +32,9 @@
     </nav>
 
     <h1 class="sub-header">Contact Me</h1>
-
     <main class="container main-container">
-
         <section class="container">
-            <form id="message-form" action="" method="get">
+            <form class="form-box" id="message-form" action="/message" method="post">
                 <fieldset>
                     <legend>Leave a Message</legend>
 
@@ -67,11 +66,8 @@
                         <button type="submit" value="Submit">Submit</button>
                         <p id="responseMessage"></p>
                     </div>
-
                 </fieldset>
-
             </form>
-
         </section>
 
         <section class="container">

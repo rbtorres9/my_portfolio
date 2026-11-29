@@ -48,10 +48,34 @@ td {
   white-space: nowrap;
 }
 
+tbody {
+  background: #ffffff;
+}
+
 /* thead: the group of table header rows. */
 thead {
   /* Use a pale blue-gray background. */
   background: #f4f7fa;
+}
+
+
+#currentSkills_lang {
+  tbody tr {
+    cursor: pointer;
+  }
+
+  tbody tr.selected {
+    background-color: #ebfaff;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+}
+
+#currentSkills_csTopics {
+  li span.selected {
+    font-weight: bold;
+    text-decoration: underline;
+  }
 }
 
 
@@ -270,4 +294,47 @@ img + figcaption {
 /* card-content label */
 .content-label {
   font-weight: bold;
+}
+
+
+
+/* --- FORM --- */
+
+.form-box fieldset, input, textarea {
+  border: 2px double #034880;
+}
+
+/* --- EMAIL LIST --- */
+/* only applies property when JS is enabled */
+@media (scripting: enabled) {
+  #my-emails {
+    li {
+    cursor: pointer;
+    }
+    li:hover {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+  }
+}
+
+.copy-tooltip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: #e1ebef;
+  border: #000000 1px solid;
+  color: #000000;
+  font-size: 16px;
+  padding: 0.5rem 1rem;
+  opacity: 0;
+}
+
+.copy-tooltip.show {
+  opacity: 1;
+}
+
+/* ▼/▲ in-line list toggle buttons */
+.list-toggle {
+  cursor: default;
 }

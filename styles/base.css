@@ -5,10 +5,27 @@
   box-sizing: border-box;
 }
 
+
+/* random.css-pattern.com */
+html {
+  --s: 35px; /* control the size*/
+  --c1: #e8f1ff;
+  --c2: #ffffff;
+  
+  --c:#0000 71%,var(--c1) 0 79%,#0000 0;
+  --_s:calc(var(--s)/2)/calc(2*var(--s)) calc(2*var(--s));
+  background:
+    linear-gradient(45deg,var(--c))
+     calc(var(--s)/-2) var(--_s),
+    linear-gradient(135deg,var(--c))
+     calc(var(--s)/2) var(--_s),
+    radial-gradient(var(--c1) 35%,var(--c2) 37%)
+     0 0/var(--s) var(--s);
+}
+
 body {
   margin: 0;
   color: #000000;
-  background: white;
   font-family: system-ui, sans-serif;
   line-height: 1.2;
 }

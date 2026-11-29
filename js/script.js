@@ -1,23 +1,6 @@
 console.info(`${document.title} has been loaded successfully.`);
 
 
-// contact.html
-let form, message;
-try {
-  form = document.getElementById('message-form');
-  message = document.getElementById('responseMessage');
-} catch (error) {
-  console.error(error.message);
-}  
-
-if (form && message) {
-    form.addEventListener('submit', function(event) {
-        event.preventDefault();
-        message.textContent = "Submitted!";
-    });
-  }
-
-
 /* Sticky Nav Bar Behaviour */ 
 let nav, dismissBtn;
 try {
@@ -207,3 +190,34 @@ if (container && controls) {
 
   controls.hidden = false;
 }
+
+
+
+// index.html
+// '▼' Symbol that works as a show/hide toggle button (in-line with the list)
+// becomes '&#9650;' when list is collapsed
+
+const EXPAND_SYMBOL = "&#9650;"
+const COLLAPSED_SYMBOL = "&#9660;"
+document.querySelectorAll(".list-toggle").forEach((toggle) => {
+  const parentLi = toggle.closest("li");
+  const subList = parentLi?.querySelector(":scope > ul");
+  if (!subList) return;
+
+
+  function syncToggleState() {
+      toggle.innerHTML = subList.hidden ? COLLAPSED_SYMBOL : EXPAND_SYMBOL;
+  }
+  // Reveal toggle when JS is active and a nested <ul> exists
+  toggle.hidden = false;
+  syncToggleState();
+
+  toggle.addEventListener("click", (event) => {
+    const isHidden = subList.hidden;
+    subList.hidden = !isHidden;
+    syncToggleState();
+
+  });
+});
+
+

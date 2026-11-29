@@ -12,7 +12,7 @@ Course: BS Computer Science
 
 ### index.html
 - Contains Student "About Me"
-### interests.html
+### skills.html
 - Contains current skills and topics of interest in Computer Science field
 ### personal.html
 - Contains Job Experience and Hobbies sections
