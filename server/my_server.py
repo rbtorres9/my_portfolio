@@ -6,8 +6,9 @@ from pathlib import Path
 
 # paths based on this file's location
 SERVER_DIR = Path(__file__).resolve().parent
-SITE_ROOT = SERVER_DIR.parent       
+MYSITE_DIR = SERVER_DIR.parent / "my_site"   
 MESSAGES_FILE = SERVER_DIR / "messages.txt"
+
 
 MAX_BYTES = 10_000  # reject anything larger than ~10 KB
 
@@ -16,7 +17,7 @@ class Handler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         full = Path(super().translate_path(path)).resolve()
         if full == SERVER_DIR or SERVER_DIR in full.parents:
-            return str(SITE_ROOT / "__blocked__")   # doesn't exist -> 404
+            return str(MYSITE_DIR / "__blocked__")   # doesn't exist -> 404
         return str(full)
 
     def do_POST(self):
@@ -39,9 +40,9 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write("Message received".encode("utf-8"))
 
 # serve the parent folder
-handler = partial(Handler, directory=str(SITE_ROOT))
+handler = partial(Handler, directory=str(MYSITE_DIR))
 with ThreadingHTTPServer(("0.0.0.0", 8000), handler) as httpd:
-    print(f"Serving {SITE_ROOT.name} at http://localhost:8000 (Ctrl+C to stop)")
+    print(f"Serving {MYSITE_DIR.name} at http://localhost:8000 (Ctrl+C to stop)")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

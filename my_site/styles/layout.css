@@ -121,7 +121,6 @@
     cursor: pointer;
     padding: .5rem;
     margin: auto;
-
   }
 
   /* Show "X" button ONLY when the navbar is actively sticky */
@@ -195,4 +194,16 @@
     align-items: start;
     gap: 2.5rem;
   }
+}
+
+/* generic horizontal flex container */
+.flex-container {
+  display: flex;
+  flex-direction: horizontal;
+  gap: 0.5rem;
+}
+
+/* X button for email copy JS */
+#disable_copy {
+  cursor: default;
 }

@@ -307,7 +307,8 @@ img + figcaption {
 /* --- EMAIL LIST --- */
 /* only applies property when JS is enabled */
 @media (scripting: enabled) {
-  #my-emails {
+  /* only while enableCopyOnClick == true */
+  #my-emails:not(.copy-disabled) {
     li {
     cursor: pointer;
     }

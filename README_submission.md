@@ -1,8 +1,50 @@
+# Web Development Project: Personal Portfolio
+
+CSCE A495 Web Development
+
+Fall 2026
+
+Instructor: Jordan Jenckes
+
+Student Name: Ranjho Torres
+
+Course: BS Computer Science
 
 
+Site files now stored in their own folder (my_site)
 
+New Project Structure:
+```
+root/
+|- my_site/
+    |- index.html
+    |- ...
+    |- styles/
+        |- ...
+    |- base/
+        |- ...
+    |- js/
+        |- ...
+|- server/
+    |- my_server.py
+    |- messages.txt <- where the form submissions are stored (gitignored, auto generates on first entry)
+```
 
-### Javascript Components
+### index.html
+- Contains Student "About Me"
+### skills.html
+- Contains current skills and topics of interest in Computer Science field
+### personal.html
+- Contains Job Experience and Hobbies sections
+### contact.html
+- Contains a message box for visitors (currently only works on local host server)
+- Contains student email addresses
+
+## Run the server
+1. From root folder, `cd server -> python my_server.py` or `python server/my_server.py`
+2. Site is hosted on `localhost:8000`, access from browser
+
+## Javascript Components
 
 #### All pages
 - Pinned nav bar when scrolled down, with a 'X' button on the right. Clicking it disables the behaviour until page refresh.
@@ -31,3 +73,8 @@
 - My Emails
     - with JS, bolds the emails, clicking copies to clipboard
     - hover behaviour disabled with no JS, as it is part of the feature
+
+
+## AI-use disclosure
+- LLM (Google Gemini) used to generate comprehensive guide on html elements and syntax
+- aside from the plain boilerplate, code is manually typewritten and adjusted
