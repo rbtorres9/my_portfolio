@@ -15,7 +15,8 @@ if (form && message) {
         message.textContent = "Sending...";
         try {
           const response = await fetch(form.action, {
-            method: 'POST', body: new URLSearchParams(new FormData(form))
+            method: 'POST', body: new URLSearchParams(new FormData(form)), 
+            headers: { Accept: "application/json", },
           });
           if (!response.ok) {
             throw new Error(`${response.status}`);
