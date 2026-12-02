@@ -40,9 +40,10 @@ root/
 - Contains a message box for visitors (currently only works on local host server)
 - Contains student email addresses
 
-## Run the server
+## Run the server locally
 1. From root folder, `cd server -> python my_server.py` or `python server/my_server.py`
 2. Site is hosted on `localhost:8000`, access from browser
+3. for `contacts.html` message form, with `action='/message'`, the POST data will be stored in `messages.txt` in `server` folder.
 
 ## Javascript Components
 

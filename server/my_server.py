@@ -6,7 +6,7 @@ from pathlib import Path
 
 # paths based on this file's location
 SERVER_DIR = Path(__file__).resolve().parent
-MYSITE_DIR = SERVER_DIR.parent / "my_site"   
+MYSITE_DIR = SERVER_DIR.parent / "site"   
 MESSAGES_FILE = SERVER_DIR / "messages.txt"
 
 
