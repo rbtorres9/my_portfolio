@@ -123,13 +123,9 @@ if (disableClickCopyBtn && enableCopyOnClick) {
 
   // hint when cursor is on top of the X button
   function showBtnHint(event) {
-    cancelHint();
     const x = event.clientX;
     const y = event.clientY;
-    hoverTimeout = setTimeout(
-      () => showTooltip(x, y, "Click to disable click-on-copy"),
-      500
-    );
+    showTooltip(x, y, "Click to disable click-on-copy");
   }
   disableClickCopyBtn.addEventListener("mousemove", showBtnHint);
   disableClickCopyBtn.addEventListener("mouseleave", cancelHint);
